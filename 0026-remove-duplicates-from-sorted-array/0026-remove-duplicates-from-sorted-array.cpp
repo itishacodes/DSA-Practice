@@ -1,18 +1,14 @@
 class Solution {
 public:
     int removeDuplicates(vector<int>& nums) {
+       // std::sort(nums.begin(), nums.end());
+
+        auto last = std::unique(nums.begin(), nums.end());
+        nums.erase(last, nums.end());
+
         int n = nums.size();
-        int left = 1;
 
-        if (n==0) return 0;
-
-        for(int i=1; i<n; i++) {
-            if (nums[i]!= nums[i-1]) {
-                nums[left] = nums[i];
-                left++;
-            }
-        }
-        return left;
+        return n;
     }
 };
 
